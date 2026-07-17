@@ -3,28 +3,47 @@
 /*
  * DESIGN TOKEN CONTRACT — the names below are load-bearing.
  * Pre-baked pages (/auth) and platform components style themselves ONLY with
- * these variables, so a redesign = redefining their values here. When you
- * restyle the app, KEEP every token name (change the values freely) and keep
- * the @theme inline mapping so Tailwind utilities like bg-primary keep working.
+ * these variables, so a redesign = redefining their values here.
  */
 :root {
-  --background: #fdfcfa;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f3f0;
-  --muted-foreground: #78716c;
-  --border: #e7e2dc;
-  --input: #e7e2dc;
-  --primary: #1c1917;
-  --primary-foreground: #fdfcfa;
-  --secondary: #f5f3f0;
-  --secondary-foreground: #1c1917;
-  --accent: #ea683c;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --ring: #ea683c;
-  --radius: 0.75rem;
+  --font-geist-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Editorial heat-and-cool palette */
+  --background: #FBF6EE;
+  --foreground: #1B2238;
+  --card: #FFFCF6;
+  --card-foreground: #1B2238;
+  --muted: #F2EADB;
+  --muted-foreground: #6B6A78;
+  --border: #E6DCC8;
+  --input: #E6DCC8;
+  --primary: #1B2238;
+  --primary-foreground: #FBF6EE;
+  --secondary: #F2EADB;
+  --secondary-foreground: #1B2238;
+  --accent: #E8A33D;
+  --accent-foreground: #1B2238;
+  --destructive: #E8654E;
+  --ring: #E8A33D;
+  --radius: 0.625rem;
+
+  /* Extended editorial tokens used by the page composition */
+  --heat-amber: #E8A33D;
+  --heat-coral: #E8654E;
+  --cool-teal: #4DB6A9;
+  --cool-steel: #5B7BA6;
+  --night: #1B2238;
+  --cream: #FBF6EE;
+  --cream-deep: #F2EADB;
+
+  /* Vigilance scale — desaturated, elegant */
+  --vigilance-yellow: #E8C84D;
+  --vigilance-orange: #E89A4A;
+  --vigilance-red: #D85A4A;
+
+  --shadow-soft: 0 1px 2px rgba(27, 34, 56, 0.04), 0 8px 24px rgba(27, 34, 56, 0.06);
+  --shadow-lift: 0 2px 6px rgba(27, 34, 56, 0.06), 0 18px 48px rgba(27, 34, 56, 0.10);
 }
 
 @theme inline {
@@ -47,11 +66,104 @@
   --radius-app: var(--radius);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-heat-amber: var(--heat-amber);
+  --color-heat-coral: var(--heat-coral);
+  --color-cool-teal: var(--cool-teal);
+  --color-cool-steel: var(--cool-steel);
+  --color-night: var(--night);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-vigilance-yellow: var(--vigilance-yellow);
+  --color-vigilance-orange: var(--vigilance-orange);
+  --color-vigilance-red: var(--vigilance-red);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@keyframes heat-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.04); }
+}
+
+@keyframes wave-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-48px); }
+}
+
+@keyframes shimmer-rise {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes ember-float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-120px) translateX(14px); opacity: 0; }
+}
+
+@property --check-fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--heat-amber);
+    color: var(--night);
+  }
+
+  ::-moz-selection {
+    background: var(--heat-amber);
+    color: var(--night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
